@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Quebra - FLV</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Registro de Quebra - FLV</h1>
+    </header>
+
+    <main>
+        <section id="formulario">
+            <input type="text" id="produto" placeholder="Produto ex: Banana Prata">
+            <input type="number" id="quantidade" placeholder="Quantidade (kg)" step="0.1">
+            <select id="motivo">
+                <option value="">Motivo da Quebra</option>
+                <option value="Podre">Podre</option>
+                <option value="Amassado">Amassado</option>
+                <option value="Vencido">Vencido</option>
+                <option value="Avaria no transporte">Avaria no transporte</option>
+            </select>
+            <button id="btn-registrar">Registrar</button>
+        </section>
+
+        <section id="registros">
+            <h2>Quebras de hoje</h2>
+            <ul id="lista-registros"></ul>
+        </section>
+
+        <button id="btn-exportar">📋 copiar relatório</button>
+    </main>
+
+    <script src="js/registro.js"></script>
+</body>
+</html>
