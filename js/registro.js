@@ -41,9 +41,18 @@ btnExportar.addEventListener("click", () => {
 function renderizarRegistros() {
     listaRegistros.innerHTML = "";
 
-    registros.forEach((registro) => {
+    registros.forEach((registro, indice) => {
         const item = document.createElement("li");
         item.textContent = `${registro.data} - ${registro.produto}: ${registro.quantidade}kg (${registro.motivo})`;
+
+        const botaoExcluir = document.createElement("button");
+        botaoExcluir.textContent = "🗑️";
+        item.appendChild(botaoExcluir);
+        botaoExcluir.addEventListener("click", () => {
+            registros.splice(indice, 1);
+            localStorage.setItem("registros", JSON.stringify(registros));
+            renderizarRegistros();
+        });
         listaRegistros.appendChild(item);
     });
 }
